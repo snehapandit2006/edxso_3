@@ -1,0 +1,10 @@
+{
+  "_preset": "Data Analyst — Intern",
+  "role": "Data Analyst",
+  "level": "Intern",
+  "style": "mixed",
+  "focus": ["SQL", "Data visualization", "Statistics"],
+  "difficulty": "easy",
+  "maxQuestions": 4,
+  "providerId": "mock"
+}

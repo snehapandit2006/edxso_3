@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Interview Simulator</title>
+  <meta name="description" content="BYOK AI mock-interview coach: an adaptive interviewer asks, follows up, scores per-competency, and gives you a radar feedback report." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='9' stroke='%232a3eae' stroke-width='1.8'/><circle cx='12' cy='12' r='3.2' fill='%232a3eae'/></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 1.4V4.6M12 19.4v3.2M1.4 12H4.6M19.4 12h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <div>
+        <h1>AI Interview Simulator</h1>
+        <p class="tagline">Configure a role → an AI runs an adaptive mock interview → get a scored radar report.</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="usageMeter" class="pill" title="Tokens used this session"></span>
+      <span id="providerBadge" class="pill subtle"></span>
+      <button id="historyBtn" class="btn ghost small">History</button>
+    </div>
+  </header>
+
+  <div id="resumeBanner" class="resume-banner" style="display:none">
+    <span id="resumeText"></span>
+    <span class="row">
+      <button id="resumeYes" class="btn small">Resume</button>
+      <button id="resumeNo" class="btn ghost small">Dismiss</button>
+    </span>
+  </div>
+
+  <main class="layout">
+    <!-- ============ Sidebar (config) ============ -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2><span class="step">1</span> Provider <span class="muted small">BYOK</span></h2>
+        <label class="field">
+          <span>Provider</span>
+          <select id="providerSelect"></select>
+        </label>
+        <p id="providerNote" class="muted small"></p>
+        <label class="field">
+          <span>Base URL</span>
+          <input id="baseUrlInput" type="text" spellcheck="false" placeholder="https://…/v1" />
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input id="modelInput" type="text" spellcheck="false" list="modelList" placeholder="model name" />
+          <datalist id="modelList"></datalist>
+        </label>
+        <div id="keyRow" class="field">
+          <span>API key <a id="getKeyLink" class="muted small" target="_blank" rel="noopener"></a></span>
+          <div class="key-input">
+            <input id="keyInput" type="password" spellcheck="false" autocomplete="off" placeholder="sk-…" />
+            <button id="toggleKey" class="mini">Show</button>
+            <button id="clearKey" class="mini" title="Clear key">Clear</button>
+          </div>
+        </div>
+        <label class="checkbox">
+          <input id="rememberKey" type="checkbox" />
+          <span>Remember on this device <span class="muted small">(localStorage only)</span></span>
+        </label>
+        <div class="row">
+          <button id="testKeyBtn" class="btn ghost small">Test key</button>
+          <span id="keyStatus" class="status muted"></span>
+        </div>
+        <p class="muted tiny">🔒 Your key is sent only to your local server → the provider. Never stored on a server, never logged.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="step">2</span> Interview</h2>
+        <label class="field">
+          <span>Role / title</span>
+          <input id="roleInput" type="text" spellcheck="false" placeholder="e.g. Software Engineer, Product Manager…" />
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span>Seniority</span>
+            <select id="levelSelect"></select>
+          </label>
+          <label class="field">
+            <span>Questions</span>
+            <select id="maxQuestions">
+              <option value="4">4 — quick</option>
+              <option value="6" selected>6 — standard</option>
+              <option value="8">8 — thorough</option>
+              <option value="10">10 — deep</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Interview style</span>
+          <select id="styleSelect"></select>
+          <span id="styleHint" class="muted tiny"></span>
+        </label>
+        <label class="field">
+          <span>Focus areas <span class="muted small">comma-separated, optional</span></span>
+          <input id="focusInput" type="text" spellcheck="false" placeholder="e.g. System design, SQL, Stakeholder management" />
+        </label>
+        <div class="field">
+          <span>Difficulty</span>
+          <div class="seg" id="difficultySeg" role="radiogroup" aria-label="Difficulty">
+            <label><input type="radio" name="difficulty" value="easy" /> Easy</label>
+            <label><input type="radio" name="difficulty" value="medium" checked /> Medium</label>
+            <label><input type="radio" name="difficulty" value="hard" /> Hard</label>
+          </div>
+        </div>
+        <button id="startBtn" class="btn primary block">Start interview →</button>
+        <div class="samples">
+          <span class="muted small">Quick-start presets:</span>
+          <div id="presetButtons" class="chips"></div>
+          <button id="sampleReportBtn" class="chip ghost-chip" title="See a finished report without running">▣ View a sample report</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ============ Stage ============ -->
+    <section class="stage-wrap">
+      <div class="stage">
+
+        <!-- ---- empty / hero ---- -->
+        <div id="stageHero" class="stage-panel hero">
+          <svg class="hero-art" viewBox="0 0 240 196" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="hero-grid" stroke="var(--line-2)" stroke-width="1">
+              <polygon points="120,28 194,82 166,169 74,169 46,82" fill="none"/>
+              <polygon points="120,67 157,94 143,138 97,138 83,94" fill="none"/>
+              <line x1="120" y1="106" x2="120" y2="28"/><line x1="120" y1="106" x2="194" y2="82"/>
+              <line x1="120" y1="106" x2="166" y2="169"/><line x1="120" y1="106" x2="74" y2="169"/>
+              <line x1="120" y1="106" x2="46" y2="82"/>
+            </g>
+            <polygon class="hero-shape" points="120,36 175,88 158,158 91,147 63,88"
+              fill="var(--accent-600)" fill-opacity="0.10" stroke="var(--accent-600)" stroke-width="2" stroke-linejoin="round"/>
+            <g fill="var(--accent-600)">
+              <circle class="hero-dot" cx="120" cy="36" r="3.4"/><circle class="hero-dot" cx="175" cy="88" r="3.4"/>
+              <circle class="hero-dot" cx="158" cy="158" r="3.4"/><circle class="hero-dot" cx="91" cy="147" r="3.4"/>
+              <circle class="hero-dot" cx="63" cy="88" r="3.4"/>
+            </g>
+          </svg>
+          <div class="hero-eyebrow">Bring-your-own-key mock interviews</div>
+          <h2>Practice the interview.<br>See exactly <span class="hl">where you stand</span>.</h2>
+          <p class="hero-sub">An AI interviewer asks role-specific questions, reads each answer, decides whether to dig
+            deeper or move on, and adapts the difficulty. At the end you get a competency radar, model answers, and an
+            exportable report.</p>
+          <div class="hero-points">
+            <span class="hero-point"><b>Adaptive follow-ups</b></span>
+            <span class="hero-point"><b>Per-competency radar</b></span>
+            <span class="hero-point"><b>Runs offline (demo)</b></span>
+          </div>
+          <p class="hero-cta">Fill in a role on the left and press <strong>Start interview</strong> — or pick the
+            <strong>Demo — offline mock</strong> provider to try it with no key.</p>
+        </div>
+
+        <!-- ---- interview ---- -->
+        <div id="stageInterview" class="stage-panel interview" style="display:none">
+          <div class="iv-head">
+            <div class="iv-title">
+              <strong id="ivRoleTitle">Interview</strong>
+              <span id="ivProgress" class="muted small"></span>
+            </div>
+            <div class="row">
+              <button id="cancelBtn" class="btn danger small" style="display:none">Stop</button>
+              <button id="endBtn" class="btn ghost small">End &amp; score →</button>
+              <button id="restartBtn" class="btn ghost small">Restart</button>
+            </div>
+          </div>
+          <div class="iv-body">
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+            <div id="composer" class="composer">
+              <textarea id="answerInput" rows="3" placeholder="Type your answer…  (Ctrl/⌘ + Enter to send)"></textarea>
+              <div class="composer-actions">
+                <span id="composerHint" class="muted tiny">The interviewer adapts to what you say.</span>
+                <button id="sendBtn" class="btn primary small">Send answer</button>
+              </div>
+            </div>
+          </div>
+          <aside class="iv-meter">
+            <div class="meter-head">Live competency read <span id="meterOverall" class="pill subtle"></span></div>
+            <div id="meterBars" class="meter-bars"></div>
+            <p class="muted tiny meter-note">Estimates update as you answer. Final scores appear in the report.</p>
+          </aside>
+        </div>
+
+        <!-- ---- report ---- -->
+        <div id="stageReport" class="stage-panel report" style="display:none">
+          <div class="rep-head">
+            <div>
+              <div class="rep-eyebrow">Interview report</div>
+              <h2 id="repRoleTitle">Your results</h2>
+            </div>
+            <div class="row">
+              <button id="exportMdBtn" class="btn ghost small">⬇ Markdown</button>
+              <button id="exportJsonBtn" class="btn ghost small">⬇ JSON</button>
+              <button id="newBtn" class="btn primary small">New interview</button>
+            </div>
+          </div>
+
+          <div class="rep-grid">
+            <section class="card rep-radar-card">
+              <div class="verdict-row">
+                <div class="verdict-ring">
+                  <svg viewBox="0 0 96 96" class="ring-svg" aria-hidden="true">
+                    <circle cx="48" cy="48" r="42" class="ring-bg"/>
+                    <circle cx="48" cy="48" r="42" id="ringFg" class="ring-fg"/>
+                  </svg>
+                  <div class="ring-label"><strong id="repOverall">–</strong><span id="repScale" class="muted tiny"></span></div>
+                </div>
+                <div>
+                  <div id="repVerdict" class="verdict-badge">—</div>
+                  <p id="repSummary" class="rep-summary muted"></p>
+                </div>
+              </div>
+              <div id="radarBox" class="radar-box"></div>
+            </section>
+
+            <section class="card rep-breakdown-card">
+              <h3 class="card-title">Competency breakdown</h3>
+              <div id="breakdownList" class="breakdown-list"></div>
+            </section>
+
+            <section class="card rep-feedback-card">
+              <div class="feedback-cols">
+                <div>
+                  <h3 class="card-title pos">✓ Strengths</h3>
+                  <ul id="strengthsList" class="feedback-list"></ul>
+                </div>
+                <div>
+                  <h3 class="card-title neg">↗ Areas to improve</h3>
+                  <ul id="improvementsList" class="feedback-list"></ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="card rep-model-card">
+              <h3 class="card-title">Model answers</h3>
+              <div id="modelAnswers" class="model-answers"></div>
+            </section>
+
+            <section class="card rep-transcript-card">
+              <details>
+                <summary class="card-title">Full transcript &amp; per-answer scores</summary>
+                <div id="repTranscript" class="rep-transcript"></div>
+              </details>
+            </section>
+          </div>
+        </div>
+
+        <!-- ---- overlay (designing / error) ---- -->
+        <div id="overlay" class="overlay" style="display:none" aria-live="polite">
+          <div id="overlayBody" class="overlay-body"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- history drawer -->
+  <div id="historyDrawer" class="drawer">
+    <div class="drawer-head">
+      <strong>Past interviews</strong>
+      <button id="closeHistory" class="mini" aria-label="Close">✕</button>
+    </div>
+    <div id="historyList" class="drawer-body"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+AI  Product  Engineer  Intern  —  Interview  Accelerator  Challenge   ASSIGNMENT  -3    
+Build  a  working  AI-powered  Interview  Accelerator  that  helps  students  and  job  candidates  
+prepare
+ 
+for
+ 
+a
+ 
+specific
+ 
+job
+ 
+interview.
+ 
+Visit  Student  Credibility  at studentcredibility.com and  understand  the  student/candidate  problem  the  platform  is  solving  before  beginning  the  assignment.  
+A  student  applying  for  a  job  typically  has  a  Resume  and  a  Job  Description  (JD)  but  may  
+not
+ 
+know:
+ 
+●  What  the  employer  is  actually  looking  for  ●  How  well  their  resume  matches  the  role  ●  What  questions  they  are  likely  to  face  ●  How  effectively  they  can  answer  those  questions  ●  What  their  preparation  gaps  are  ●  Whether  they  are  actually  ready  for  the  interview  
+Your  goal  is  to  build  a  product  that  solves  this  problem  through  an  AI-powered,  
+personalised
+ 
+interview
+ 
+experience
+.
+ 
+Important:  This  is  a  product-building  assignment ,  not  a  theoretical  or  
+documentation
+ 
+exercise.
+ 
+You
+ 
+are
+ 
+expected
+ 
+to
+ 
+build
+ 
+a
+ 
+functional
+ 
+web-based
+ 
+prototype.
+ 
+ 
+1.  Input:  Job  Description  +  Resume  
+The  candidate  should  be  able  to  provide:  
+Job  Description  
+●  Paste  a  JD  into  the  application  ●  OR  upload  a  JD  file  
+Resume  
+●  Paste  their  resume  ●  OR  upload  a  resume  file  
+The  system  should  analyse  both  documents  and  create  a  personalised  interview  experience.  
+ 
+2.  Step  1  —  Understand  the  Role  
+The  AI  should  analyse  the  Job  Description  and  identify:  
+●  Role  /  Job  Title  ●  Key  Responsibilities  ●  Required  Skills  ●  Preferred  Skills  ●  Technical  Competencies  ●  Behavioural  Competencies  ●  Experience  Expectations  ●  Important  Keywords  ●  Important  Concepts  ●  Key  qualifications  or  requirements  
+Present  this  information  in  a  clear  and  user-friendly  dashboard.  
+Example  
+Role:  AI  Engineer  Intern  
+Required  Skills:  
+●  Python  ●  Machine  Learning  ●  LLMs  ●  RAG  ●  APIs  
+Behavioural  Competencies:  
+●  Problem  Solving  ●  Communication  ●  Learning  Ability  
+ 
+3.  Step  2  —  Understand  the  Candidate  
+The  AI  should  analyse  the  candidate's  resume  against  the  JD.  
+Identify:  
+●  Candidate's  key  skills  ●  Relevant  experience  ●  Relevant  projects  ●  Relevant  achievements  ●  Strengths  against  the  JD  
+●  Missing  skills  ●  Weak  or  insufficient  areas  ●  Potential  resume  claims  that  require  further  questioning  ●  Areas  that  may  require  additional  preparation  
+Your  Job  Fit  
+The  system  should  provide  a  simple  and  understandable  assessment  of  how  well  the  
+candidate
+ 
+currently
+ 
+matches
+ 
+the
+ 
+role.
+ 
+For  example:  
+Job  Fit:  78%  
+Strong  Match  
+●  Python  ●  RAG  ●  API  Development  
+Partial  Match  
+●  Machine  Learning  ●  Cloud  
+Missing  /  Weak  
+●  Production  ML  experience  ●  System  Design  
+The  scoring  methodology  is  up  to  you.  
+ 
+4.  Step  3  —  AI  Interview  Simulator  
+This  is  the  core  feature  of  the  product.  
+The  candidate  should  be  able  to  start  an  AI-powered  interview  based  specifically  on  their:  
+JD  +  Resume  +  Job  Fit  Analysis  
+The  interview  should  have  three  levels.  
+ 
+Level  1  —  Screening  Interview  
+Simulate  a  first-round  screening  interview.  
+Questions  should  primarily  evaluate:  
+●  Resume  ●  Motivation  ●  Basic  understanding  ●  Role  fit  ●  Communication  ●  Relevant  experience  ●  Career  goals  
+Questions  should  be  dynamically  generated  based  on  the  candidate's  actual  resume  and  the  
+JD.
+ 
+Example  
+Instead  of  asking  every  candidate:  
+"Tell  me  about  yourself."  
+The  system  could  ask:  
+"I  noticed  you  worked  on  a  RAG-based  chatbot  during  your  final-year  project.  
+Could
+ 
+you
+ 
+briefly
+ 
+explain
+ 
+what
+ 
+problem
+ 
+it
+ 
+solved
+ 
+and
+ 
+what
+ 
+your
+ 
+contribution
+ 
+was?"
+ 
+ 
+5.  Level  2  —  Competency  Interview  
+The  interview  should  become  progressively  more  challenging.  
+Questions  should  evaluate:  
+●  Job-specific  competencies  ●  Technical  understanding  ●  Problem  solving  ●  Previous  experience  ●  Projects  ●  Behavioural  competencies  ●  Decision-making  ●  Practical  application  of  knowledge  
+Questions  must  be  personalised  to  the  candidate.  
+The  interviewer  should  use  information  from  the  candidate's  resume  rather  than  asking  
+generic
+ 
+questions.
+ 
+ 
+6.  Level  3  —  Deep-Dive  Interview  
+This  should  simulate  a  challenging  real-world  interviewer .  
+The  AI  should:  
+●  Ask  deeper  follow-up  questions  ●  Challenge  weak  or  vague  answers  ●  Probe  claims  made  in  the  resume  ●  Test  technical  depth  ●  Test  reasoning  ●  Ask  "why"  and  "how"  questions  ●  Introduce  realistic  scenarios  ●  Ask  counter-questions  ●  Identify  inconsistencies  ●  Adapt  the  next  question  based  on  the  previous  answer  
+Critical  Requirement  
+The  interview  must  not  simply  ask  a  predetermined  list  of  questions .  
+The  interviewer  should  behave  dynamically.  
+For  example:  
+AI:  
+"You
+ 
+mentioned
+ 
+that
+ 
+you
+ 
+improved
+ 
+model
+ 
+accuracy
+ 
+by
+ 
+18%.
+ 
+How
+ 
+did
+ 
+you
+ 
+measure
+ 
+the
+ 
+improvement?"
+ 
+Candidate:  
+"We
+ 
+compared
+ 
+the
+ 
+model
+ 
+against
+ 
+the
+ 
+previous
+ 
+version."
+ 
+AI:  
+"What
+ 
+evaluation
+ 
+metric
+ 
+did
+ 
+you
+ 
+use,
+ 
+and
+ 
+why
+ 
+did
+ 
+you
+ 
+choose
+ 
+that
+ 
+metric?"
+ 
+Candidate:  
+"We
+ 
+used
+ 
+accuracy."
+ 
+AI:  
+"If
+ 
+your
+ 
+dataset
+ 
+were
+ 
+highly
+ 
+imbalanced,
+ 
+would
+ 
+accuracy
+ 
+still
+ 
+be
+ 
+an
+ 
+appropriate
+ 
+metric?
+ 
+Why
+ 
+or
+ 
+why
+ 
+not?"
+ 
+The  next  question  should  depend  on  the  candidate's  previous  response.  
+ 
+7.  Voice  AI  Interview  —  Mandatory  
+The  interview  simulator  must  support  voice  interaction .  
+The  candidate  should  be  able  to:  
+AI  Interviewer  →  Speaks  Question  →  Candidate  Speaks  Answer  →  AI  Transcribes  →  
+AI
+ 
+Evaluates
+ 
+→
+ 
+AI
+ 
+Generates
+ 
+Next
+ 
+Question
+ 
+At  minimum,  implement:  
+●  Speech-to-text  ●  AI-generated  interviewer  questions  ●  Text-to-speech  ●  Voice-based  candidate  responses  ●  Dynamic  follow-up  questions  
+The  experience  should  feel  as  close  as  possible  to  an  actual  interview.  
+ 
+8.  Video  Interview  —  Bonus  /  Highly  Preferred  
+A  video  interview  experience  will  be  considered  a  major  plus.  
+If  possible,  allow  the  candidate  to:  
+●  Turn  on  their  camera  ●  See  the  AI  interviewer  ●  Answer  questions  through  video  ●  Experience  a  realistic  interview  environment  
+You  may  explore  additional  signals  such  as:  
+●  Speaking  pace  ●  Long  pauses  ●  Filler  words  ●  Response  duration  ●  Communication  patterns  ●  Confidence  indicators  
+Note  
+Do  not  rely  on  facial-expression  or  emotion  detection  as  the  primary  evaluation  mechanism.  
+Focus
+ 
+primarily
+ 
+on
+ 
+the
+ 
+quality,
+ 
+relevance,
+ 
+clarity
+ 
+and
+ 
+depth
+ 
+of
+ 
+the
+ 
+candidate's
+ 
+answers
+.
+ 
+A  strong  voice-first  implementation  is  preferable  to  a  poorly  implemented  video  experience.  
+ 
+9.  Adaptive  Interview  Intelligence  
+The  AI  interviewer  should  maintain  context  throughout  the  interview.  
+It  should  remember:  
+●  The  JD  requirements  ●  Candidate's  resume  ●  Previous  answers  ●  Previous  weaknesses  ●  Previous  strengths  ●  Claims  made  by  the  candidate  ●  Topics  already  discussed  
+The  difficulty  should  adapt  based  on  performance.  
+Example  
+If  the  candidate  performs  strongly:  
+AI:  Increase  difficulty  →  deeper  technical  questions  →  scenarios  →  edge  cases.  
+If  the  candidate  struggles:  
+AI:  Probe  the  knowledge  gap  →  ask  a  simpler  clarification  →  assess  fundamentals.  
+The  interview  should  feel  like  an  intelligent  conversation ,  not  a  questionnaire.  
+ 
+10.  Step  4  —  Interview  Performance  Report  
+After  the  interview,  generate  a  detailed  performance  report.  
+The  report  should  include:  
+Overall  Score  
+Example:  
+Overall  Interview  Score:  76/100  
+ 
+Competency  Scores  
+At  minimum,  evaluate:  
+●  Role  Fit  ●  Technical  Knowledge  ●  Problem  Solving  ●  Communication  ●  Confidence  ●  Depth  of  Understanding  ●  Behavioural  Fit  
+You  may  add  additional  competencies  where  relevant  to  the  role.  
+ 
+11.  Question-Level  Feedback  
+For  important  questions,  show:  
+Question  
+What  the  AI  asked.  
+Candidate  Answer  
+What  the  candidate  answered.  
+Assessment  
+How  well  the  candidate  answered.  
+What  Was  Good  
+Specific  strengths  in  the  response.  
+What  Could  Be  Better  
+Specific  areas  for  improvement.  
+Ideal  Direction  
+What  a  stronger  answer  should  have  covered.  
+Avoid  generic  feedback  such  as:  
+"You  should  improve  your  communication."  
+Instead  provide  actionable  feedback  such  as:  
+"Your  answer  explained  the  implementation  but  did  not  quantify  the  impact.  
+Include
+ 
+the
+ 
+model's
+ 
+baseline
+ 
+performance,
+ 
+improvement
+ 
+achieved,
+ 
+and
+ 
+how
+ 
+you
+ 
+measured
+ 
+it."
+ 
+ 
+12.  Strengths  
+Show  what  the  candidate  demonstrated  well.  
+For  example:  
+●  Strong  Python  fundamentals  ●  Good  understanding  of  RAG  ●  Clear  explanation  of  project  work  ●  Strong  problem-solving  approach  ●  Good  communication  
+ 
+13.  Weaknesses  
+Identify  specific  weaknesses.  
+For  example:  
+●  Limited  understanding  of  system  design  ●  Unable  to  explain  model  evaluation  ●  Answers  lacked  technical  depth  ●  Weak  understanding  of  deployment  ●  Could  not  justify  technical  decisions  
+ 
+14.  Preparation  Gaps  
+The  system  should  tell  the  candidate  exactly  what  they  should  prepare  before  the  real  
+interview.
+ 
+Example:  
+Priority  1  
+RAG  Architecture  
+Review:  
+●  Chunking  ●  Embeddings  ●  Vector  databases  ●  Retrieval  strategies  ●  Reranking  
+Priority  2  
+Python  
+Review:  
+●  Data  structures  ●  OOP  ●  APIs  ●  Error  handling  
+Priority  3  
+Behavioural  Questions  
+Prepare  structured  examples  using  the  STAR  framework.  
+ 
+15.  Interview  Readiness  
+Give  the  candidate  a  clear  final  assessment.  
+Use  a  scale  such  as:  
+🔴  Not  Ready  
+Significant  preparation  required.  
+🟠  Needs  Preparation  
+Some  important  gaps  remain.  
+🟡  Interview  Ready  
+Candidate  can  reasonably  attempt  the  interview.  
+🟢  Strong  Candidate  
+Candidate  demonstrates  strong  readiness  for  the  role.  
+The  readiness  score  should  be  based  on  the  interview  performance,  competency  scores,  
+and
+ 
+JD
+ 
+alignment.
+ 
+ 
+16.  Suggested  User  Journey  
+The  complete  experience  should  feel  like:  
+Upload  /  Paste  JD  
+↓  
+Upload  /  Paste  Resume  
+↓  
+AI  Analyses  Role  
+↓  
+AI  Analyses  Candidate  
+↓  
+Job  Fit  Score  
+↓  
+Start  AI  Interview  
+↓  
+Screening  Interview  
+↓  
+Competency  Interview  
+↓  
+Deep-Dive  Interview  
+↓  
+Voice  /  Video  Interaction  
+↓  
+AI  Evaluation  
+↓  
+Interview  Performance  Report  
+↓  
+Preparation  Plan  
+↓  
+Interview  Readiness  Score  
+ 
+17.  Product  &  UI  Expectations  
+The  prototype  should  have  a  clean,  modern  and  intuitive  interface.  
+The  user  should  be  able  to  understand  what  to  do  without  assistance.  
+At  minimum,  consider  the  following  screens:  
+Dashboard  
+●  Upload  JD  ●  Upload  Resume  ●  Start  Analysis  
+Role  Analysis  
+●  Role  ●  Skills  ●  Responsibilities  ●  Competencies  ●  Requirements  
+Candidate  Analysis  
+●  Candidate  skills  ●  Strengths  ●  Weaknesses  ●  Job  Fit  Score  
+Interview  Screen  
+●  AI  interviewer  ●  Current  question  ●  Voice  input  
+●  Transcript  ●  Interview  progress  ●  Level  indicator  
+Results  Screen  
+●  Overall  score  ●  Competency  scores  ●  Question-level  feedback  ●  Strengths  ●  Weaknesses  ●  Preparation  gaps  ●  Readiness  assessment  
+ 
+18.  Technical  Expectations  
+You  may  choose  your  own  technology  stack.  
+You  are  free  to  use  technologies  such  as:  
+●  React  /  Next.js  ●  Node.js  /  Python  ●  FastAPI  ●  PostgreSQL  /  MongoDB  ●  OpenAI  /  Gemini  /  Claude  or  another  LLM  ●  Whisper  or  another  speech-to-text  solution  ●  TTS  APIs  ●  WebRTC  ●  Vector  databases  ●  RAG  ●  Any  other  relevant  technologies  
+You  may  use  APIs,  open-source  libraries  and  AI  tools  where  appropriate.  
+However,  the  final  submission  must  demonstrate  that  you  understand  and  built  the  
+system
+,
+ 
+rather
+ 
+than
+ 
+simply
+ 
+connecting
+ 
+unrelated
+ 
+tools
+ 
+together.
+ 
+ 
+19.  What  We  Will  Evaluate  
+The  assignment  will  be  evaluated  primarily  on:  
+Product  Functionality  
+Does  the  complete  flow  actually  work?  
+AI  Quality  
+Does  the  system  generate  useful  and  relevant  analysis  and  questions?  
+Personalisation  
+Does  the  interview  genuinely  use  the  candidate's  JD  and  resume?  
+Adaptive  Interviewing  
+Does  the  AI  dynamically  respond  to  candidate  answers?  
+Voice  Experience  
+Does  the  voice  interview  work  smoothly?  
+Technical  Implementation  
+Is  the  architecture  sensible  and  maintainable?  
+UX  /  UI  
+Is  the  product  intuitive  and  polished?  
+Evaluation  Quality  
+Are  the  scores  and  feedback  useful  and  actionable?  
+Creativity  
+Have  you  added  thoughtful  features  beyond  the  minimum  requirements?  
+ 
+20.  Bonus  Features  
+Additional  features  can  significantly  strengthen  your  submission.  
+Examples:  
+●  AI-generated  personalised  preparation  plan  ●  Interview  history  ●  Progress  tracking  ●  Multiple  job  profiles  ●  Compare  performance  across  interviews  
+●  Industry-specific  interview  modes  ●  Coding  /  technical  question  mode  ●  Follow-up  interview  based  on  previous  performance  ●  Real-time  transcription  ●  Filler-word  analysis  ●  Speaking  pace  analysis  ●  Question  difficulty  adjustment  ●  AI  interviewer  personalities  ●  Recruiter  dashboard  ●  Candidate  improvement  tracking  ●  Resume  improvement  suggestions  ●  Job-specific  study  resources  ●  Shareable  interview  report  
+ 
+21.  Minimum  Acceptance  Criteria  
+Your  submission  must  have  a  working  implementation  of:  
+●  JD  input/upload  ●  Resume  input/upload  ●  JD  analysis  ●  Resume  analysis  ●  Job  Fit  assessment  ●  Personalised  interview  generation  ●  Three  interview  levels  ●  Dynamic  follow-up  questions  ●  Interview  based  on  previous  answers  ●  Voice-based  interview  ●  Interview  evaluation  ●  Overall  score  ●  Competency  scores  ●  Question-level  feedback  ●  Strengths  ●  Weaknesses  ●  Preparation  gaps  ●  Interview  readiness  assessment  ●  Functional  web  interface  
+Video  interview  is  highly  preferred  but  can  be  treated  as  a  bonus  if  the  voice  
+experience
+ 
+is
+ 
+implemented
+ 
+exceptionally
+ 
+well.
+ 
+ 
+22.  Submission  Requirements  
+Submit:  
+1.  Live  deployed  application  2.  GitHub  repository  3.  README  4.  Demo  video  showing  the  complete  user  journey  5.  Brief  explanation  of:  ○  Architecture  ○  AI/LLM  approach  ○  Voice  implementation  ○  Dynamic  questioning  logic  ○  Evaluation  methodology  ○  Key  technical  decisions  
+The  evaluator  should  be  able  to  open  the  application  and  experience  the  complete  flow  
+without
+ 
+requiring
+ 
+assistance.
+ 
+ 
+Final  Goal  
+Build  something  that  makes  a  candidate  think:  
+"If  I  can  perform  well  here,  I  am  genuinely  prepared  for  my  real  interview."  
+The  strongest  submission  will  not  simply  generate  interview  questions.  
+It  will  understand  the  job,  understand  the  candidate,  conduct  an  adaptive  interview,  
+challenge
+ 
+the
+ 
+candidate
+ 
+intelligently,
+ 
+evaluate
+ 
+performance,
+ 
+identify
+ 
+preparation
+ 
+gaps,
+ 
+and
+ 
+help
+ 
+the
+ 
+candidate
+ 
+become
+ 
+better
+ 
+prepared
+ 
+for
+ 
+the
+ 
+actual
+ 
+interview.
+ 
+  

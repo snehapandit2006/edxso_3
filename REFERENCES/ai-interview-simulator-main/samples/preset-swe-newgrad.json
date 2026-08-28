@@ -1,0 +1,10 @@
+{
+  "_preset": "Software Engineer — New Grad",
+  "role": "Software Engineer",
+  "level": "New Grad",
+  "style": "technical",
+  "focus": ["Data structures & algorithms", "System design basics", "Code quality"],
+  "difficulty": "medium",
+  "maxQuestions": 6,
+  "providerId": "mock"
+}

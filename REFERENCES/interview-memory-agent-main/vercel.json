@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/reconcile-deepgram-costs",
+      "schedule": "0 2 * * *"
+    }
+  ]
+}
