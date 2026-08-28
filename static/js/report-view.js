@@ -23,8 +23,15 @@ async function fetchAndDisplayReport(sessionId, summaryText, skillsJson) {
         });
 
         if (!response.ok) {
-            const err = await response.json();
-            throw new Error(err.detail || `HTTP ${response.status}`);
+            let errorText = `HTTP ${response.status}`;
+            try {
+                const err = await response.json();
+                errorText = err.detail || errorText;
+            } catch (e) {
+                const rawText = await response.text();
+                if (rawText) errorText = rawText;
+            }
+            throw new Error(errorText);
         }
 
         const data = await response.json();

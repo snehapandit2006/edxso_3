@@ -23,7 +23,6 @@ router = APIRouter()
 
 
 @router.post("/report")
-@router.post("/api/report")
 async def create_report_endpoint(request: ReportRequest, db: AsyncSession = Depends(get_db)):
     try:
         interview_db_id = getattr(request, 'interview_db_id', None)
@@ -132,7 +131,7 @@ async def create_report_endpoint(request: ReportRequest, db: AsyncSession = Depe
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@router.get("/api/report/{session_or_interview_id}")
+@router.get("/report/{session_or_interview_id}")
 async def get_report_by_id(session_or_interview_id: str, db: AsyncSession = Depends(get_db)):
     result = await db.execute(
         select(InterviewReportDB).where(
@@ -147,7 +146,7 @@ async def get_report_by_id(session_or_interview_id: str, db: AsyncSession = Depe
     return report_db.report_json
 
 
-@router.post("/api/evaluate-turn")
+@router.post("/evaluate-turn")
 async def evaluate_turn_endpoint(req: TurnEvaluateRequest, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Interview).where(Interview.id == req.interview_id))
     interview = result.scalar_one_or_none()
@@ -214,7 +213,7 @@ async def evaluate_turn_endpoint(req: TurnEvaluateRequest, db: AsyncSession = De
     }
 
 
-@router.get("/api/history/longitudinal")
+@router.get("/history/longitudinal")
 async def get_longitudinal_history(candidate_id: str = Query("default"), db: AsyncSession = Depends(get_db)):
     result = await db.execute(
         select(InterviewReportDB)

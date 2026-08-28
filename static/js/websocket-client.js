@@ -95,7 +95,7 @@
                     break;
 
                 case 'interview_ended':
-                    addLogEntry('Interview ended â€” generating report', 'info');
+                    addLogEntry('Interview ended — generating report', 'info');
                     this._handleInterviewEnded(msg);
                     break;
 
@@ -145,7 +145,7 @@
                 indicator.textContent = `Reconnecting (${this._reconnectAttempts}/${this._maxReconnectAttempts})...`;
                 indicator.className = 'reconnecting';
 
-                addLogEntry(`Connection lost â€” reconnecting in ${delay}ms (attempt ${this._reconnectAttempts})`, 'interrupt');
+                addLogEntry(`Connection lost — reconnecting in ${delay}ms (attempt ${this._reconnectAttempts})`, 'interrupt');
                 showToast(`Reconnecting to interviewer... (${this._reconnectAttempts}/${this._maxReconnectAttempts})`, 'warning');
 
                 setTimeout(() => this._openWebSocket(), delay);
@@ -199,7 +199,7 @@
 
         this.mediaCapture.start().catch(err => {
             addLogEntry(`Media capture failed: ${err.message}`, 'interrupt');
-            showToast('Camera/mic access denied â€” try localhost instead of 0.0.0.0', 'error', 8000);
+            showToast('Camera/mic access denied — try localhost instead of 0.0.0.0', 'error', 8000);
         });
     }
 

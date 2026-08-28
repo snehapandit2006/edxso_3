@@ -163,8 +163,8 @@ async function startInterview() {
         const indicator = document.getElementById('status-indicator');
         indicator.textContent = 'Interview Active';
         indicator.className = 'active';
-        showToast('Interview started â€” Mira is ready', 'success');
-        addLogEntry('Gemini Live session active â€” streaming media', 'info');
+        showToast('Interview started — Mira is ready', 'success');
+        addLogEntry('Gemini Live session active — streaming media', 'info');
 
         // Track event
         if (typeof API !== 'undefined') {
@@ -185,7 +185,7 @@ async function startInterview() {
         if (typeof stopScreenShare === 'function') stopScreenShare();
         if (typeof hideConfidenceUI === 'function') hideConfidenceUI();
 
-        showToast('Interview complete â€” generating report...', 'info');
+        showToast('Interview complete — generating report...', 'info');
         fetchAndDisplayReport(
             msg.session_id,
             msg.summary,
@@ -210,7 +210,7 @@ function endInterview() {
         const indicator = document.getElementById('status-indicator');
         indicator.textContent = 'Ending interview...';
         document.getElementById('end-btn').disabled = true;
-        addLogEntry('User clicked End Interview â€” requesting summary from Gemini', 'info');
+        addLogEntry('User clicked End Interview — requesting summary from Gemini', 'info');
 
         // Show loading screen immediately so there's no black screen while waiting
         showSection('report');
@@ -229,7 +229,7 @@ function endInterview() {
         // Fallback: if interview_ended WS message is lost, trigger report after 10s
         endFallbackTimer = setTimeout(() => {
             if (!reportAlreadyTriggered) {
-                console.warn('[App] interview_ended not received within 10s â€” triggering report via fallback');
+                console.warn('[App] interview_ended not received within 10s — triggering report via fallback');
                 reportAlreadyTriggered = true;
                 fetchAndDisplayReport(
                     appState.sessionId,

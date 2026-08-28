@@ -21,7 +21,7 @@ router = APIRouter()
 
 
 @router.post("/parse-jd")
-@router.post("/api/analyze")
+@router.post("/analyze")
 async def parse_and_analyze(request: ParseJDRequest, db: AsyncSession = Depends(get_db)):
     if not request.job_description or len(request.job_description.strip()) < 20:
         raise HTTPException(status_code=400, detail="Job description text is too short")
