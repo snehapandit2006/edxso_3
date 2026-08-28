@@ -35,6 +35,13 @@ app.include_router(questions.router, prefix="/api")
 app.include_router(share.router, prefix="/api")
 
 
+@app.get("/health")
+@app.get("/api/health")
+async def health_check():
+    """Health check endpoint for Render / deployment monitoring."""
+    return {"status": "ok", "app": "Intervia", "version": "0.2.0"}
+
+
 @app.post("/api/extract-text")
 @limiter.limit(f"{settings.rate_limit_per_minute}/minute")
 async def extract_text(request: Request, file: UploadFile = File(...)):

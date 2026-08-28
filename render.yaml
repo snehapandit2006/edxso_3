@@ -1,0 +1,25 @@
+# Render Blueprint specification for Intervia
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: intervia
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GCS_ENABLED
+        value: "false"
+      - key: GEMINI_LIVE_MODEL
+        value: "gemini-2.5-flash-native-audio-latest"
+      - key: GEMINI_CHAT_MODEL
+        value: "gemini-2.5-flash"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: DEFAULT_INTERVIEW_DURATION
+        value: "30"
