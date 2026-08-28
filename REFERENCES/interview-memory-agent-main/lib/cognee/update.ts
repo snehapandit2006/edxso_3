@@ -1,1 +1,0 @@
-export { cognify } from "./client";

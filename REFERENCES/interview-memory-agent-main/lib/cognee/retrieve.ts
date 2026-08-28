@@ -1,1 +1,0 @@
-export { searchMemory } from "./client";
