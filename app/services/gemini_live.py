@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import logging
 import time
 import uuid
@@ -10,7 +10,7 @@ from app.config import settings
 
 logger = logging.getLogger(__name__)
 
-SILENCE_TIMEOUT = 2.5  # fallback silence window before sending turn_complete
+SILENCE_TIMEOUT = 4.0  # fallback silence window before sending turn_complete
 
 
 class GeminiLiveSession:

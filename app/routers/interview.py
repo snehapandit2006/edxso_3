@@ -139,13 +139,8 @@ async def interview_websocket(websocket: WebSocket):
 
                         if audio_chunks_received == 1:
                             logger.info("[GEMINI] First audio chunk received from browser")
-                        if audio_chunks_received % 50 == 0:
-                            logger.info("[GEMINI] Audio chunks: %d", audio_chunks_received)
-                            await _safe_send(websocket, {
-                                "type": "log",
-                                "level": "audio",
-                                "data": f"Backend processed {audio_chunks_received} audio chunks ({len(audio_bytes)} bytes/chunk)",
-                            })
+                        if audio_chunks_received % 100 == 0:
+                            logger.info("[GEMINI] Audio chunks processed: %d", audio_chunks_received)
 
                     elif msg_type == "turn_complete":
                         mode = await gemini_session.send_turn_complete()

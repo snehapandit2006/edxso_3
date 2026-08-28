@@ -21,7 +21,11 @@ class AudioPlayer {
         this._ensureContext();
 
         // Convert raw PCM bytes (Int16 little-endian) to Float32
-        const int16 = new Int16Array(pcmBytes.buffer);
+        const int16 = new Int16Array(
+            pcmBytes.buffer,
+            pcmBytes.byteOffset,
+            Math.floor(pcmBytes.byteLength / 2)
+        );
         const float32 = new Float32Array(int16.length);
         for (let i = 0; i < int16.length; i++) {
             float32[i] = int16[i] / 32768.0;

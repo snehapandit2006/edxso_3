@@ -192,21 +192,23 @@ class MediaCapture {
             for (let i = 0; i < float32.length; i++) {
                 int16[i] = Math.max(-32768, Math.min(32767, Math.round(float32[i] * 32767)));
             }
-            const bytes = new Uint8Array(int16.buffer);
+            const bytes = new Uint8Array(int16.buffer, int16.byteOffset, int16.byteLength);
             const base64 = arrayBufferToBase64(bytes);
             if (this.onAudioChunk) this.onAudioChunk(base64);
         };
         source.connect(this.audioProcessor);
-        this.audioProcessor.connect(this.audioContext.destination);
+        // Note: Do NOT connect audioProcessor to audioContext.destination to avoid local mic echo feedback!
 
         // Video frame capture at 1 frame per 10 seconds (512x512 JPEG)
         this.canvas.width = 512;
         this.canvas.height = 512;
         this._videoIntervalId = setInterval(() => {
-            this.canvasCtx.drawImage(this.videoElement, 0, 0, 512, 512);
-            const dataUrl = this.canvas.toDataURL('image/jpeg', 0.5);
-            const base64 = dataUrl.split(',')[1];
-            if (this.onVideoFrame) this.onVideoFrame(base64);
+            if (this.videoElement && this.videoElement.readyState >= 2) {
+                this.canvasCtx.drawImage(this.videoElement, 0, 0, 512, 512);
+                const dataUrl = this.canvas.toDataURL('image/jpeg', 0.5);
+                const base64 = dataUrl.split(',')[1];
+                if (this.onVideoFrame) this.onVideoFrame(base64);
+            }
         }, 10000);
     }
 
@@ -250,12 +252,14 @@ class MediaCapture {
     }
 }
 
-// Efficient base64 encoding for Uint8Array
+// Highly optimized chunked base64 encoding for Uint8Array
 function arrayBufferToBase64(bytes) {
     let binary = '';
     const len = bytes.byteLength;
-    for (let i = 0; i < len; i++) {
-        binary += String.fromCharCode(bytes[i]);
+    const chunkSize = 0x8000; // 32k chunks to prevent stack overflow
+    for (let i = 0; i < len; i += chunkSize) {
+        const chunk = bytes.subarray(i, Math.min(i + chunkSize, len));
+        binary += String.fromCharCode.apply(null, chunk);
     }
     return btoa(binary);
 }

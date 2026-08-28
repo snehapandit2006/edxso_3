@@ -49,7 +49,7 @@
 
         return {
             baseX, baseY, points, color, alpha, lineWidth,
-            totalLen, speed, driftSpeedX, driftSpeedY, phase,
+            speed, driftSpeedX, driftSpeedY, phase,
             progress: randomRange(0, 1), // start at random progress
             offsetX: 0, offsetY: 0,
         };

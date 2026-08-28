@@ -1,4 +1,4 @@
-﻿class InterviewWebSocket {
+class InterviewWebSocket {
     constructor() {
         this.ws = null;
         this.mediaCapture = new MediaCapture();
@@ -58,9 +58,12 @@
                     break;
 
                 case 'audio': {
-                    const pcmBytes = Uint8Array.from(
-                        atob(msg.data), c => c.charCodeAt(0)
-                    );
+                    const binaryStr = atob(msg.data);
+                    const len = binaryStr.length;
+                    const pcmBytes = new Uint8Array(len);
+                    for (let i = 0; i < len; i++) {
+                        pcmBytes[i] = binaryStr.charCodeAt(i);
+                    }
                     if (!this._modelAudioCount) this._modelAudioCount = 0;
                     this._modelAudioCount++;
                     if (this._modelAudioCount === 1) console.log('[WS] first model audio chunk received');
