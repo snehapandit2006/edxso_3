@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import logging
 import time
 import uuid
@@ -44,7 +44,7 @@ class GeminiLiveSession:
 
     async def connect(self):
         logger.info(
-            f"[CONNECT] Starting connection — model={settings.gemini_live_model}, "
+            f"[CONNECT] Starting connection â€” model={settings.gemini_live_model}, "
             f"native_audio={self._is_native_audio}, session={self.session_id}"
         )
 
@@ -53,8 +53,8 @@ class GeminiLiveSession:
             self._is_active = True
             self._is_mock = True
             await self._text_out_queue.put(
-                "Hello! I am Wayne, your AI interviewer today. I have reviewed your target Job Description and Resume. "
-                "Welcome to Level 1 — Screening. To start off, could you briefly introduce yourself and share what drew you to this position?"
+                "Hello! I am Mira, your AI interviewer today. I have reviewed your target Job Description and Resume. "
+                "Welcome to Level 1 â€” Screening. To start off, could you briefly introduce yourself and share what drew you to this position?"
             )
             return
 
@@ -64,9 +64,9 @@ class GeminiLiveSession:
             system_text += (
                 "\n\nCRITICAL INSTRUCTION: You MUST begin speaking immediately when the session starts. "
                 "Do NOT wait for the candidate to speak first. "
-                "Your FIRST action upon connection is to greet the candidate warmly, introduce yourself as Wayne, "
+                "Your FIRST action upon connection is to greet the candidate warmly, introduce yourself as Mira, "
                 "mention the role you're interviewing for, and ask your first icebreaker question. "
-                "Start speaking right away — the candidate is waiting and can hear you."
+                "Start speaking right away â€” the candidate is waiting and can hear you."
             )
 
         config_kwargs = {
@@ -108,7 +108,7 @@ class GeminiLiveSession:
             logger.info("[CONNECT] Sending initial nudge to trigger first question...")
             if self._is_native_audio:
                 await self.session.send_realtime_input(
-                    text="The interview session has started. The candidate is ready and waiting. Please introduce yourself as Wayne and begin the interview now."
+                    text="The interview session has started. The candidate is ready and waiting. Please introduce yourself as Mira and begin the interview now."
                 )
                 logger.info("[CONNECT] Text nudge sent via send_realtime_input")
             else:
@@ -117,7 +117,7 @@ class GeminiLiveSession:
                         types.Content(
                             role="user",
                             parts=[types.Part(
-                                text="The interview session has started. Please introduce yourself as Wayne and begin the interview now."
+                                text="The interview session has started. Please introduce yourself as Mira and begin the interview now."
                             )]
                         )
                     ],
@@ -129,8 +129,8 @@ class GeminiLiveSession:
             self._is_active = True
             self._is_mock = True
             await self._text_out_queue.put(
-                "Hello! I am Wayne, your AI interviewer today. I've reviewed your resume and the target role. "
-                "Let's begin with Level 1 — Screening. Tell me about your background and what excites you about this role."
+                "Hello! I am Mira, your AI interviewer today. I've reviewed your resume and the target role. "
+                "Let's begin with Level 1 â€” Screening. Tell me about your background and what excites you about this role."
             )
 
     async def send_audio(self, audio_bytes: bytes):
@@ -144,7 +144,7 @@ class GeminiLiveSession:
 
         now = time.monotonic()
         if not self._audio_started:
-            logger.info("[AUDIO] First user audio chunk received — starting turn tracking")
+            logger.info("[AUDIO] First user audio chunk received â€” starting turn tracking")
         self._last_audio_time = now
         self._audio_started = True
         await self.session.send_realtime_input(
@@ -189,7 +189,7 @@ class GeminiLiveSession:
         )
 
     async def _silence_watchdog(self):
-        """Fallback silence detector — after SILENCE_TIMEOUT with no audio, nudge the model."""
+        """Fallback silence detector â€” after SILENCE_TIMEOUT with no audio, nudge the model."""
         logger.info("[WATCHDOG] Silence watchdog started (timeout=%.1fs)", SILENCE_TIMEOUT)
         try:
             while self._is_active:
@@ -208,7 +208,7 @@ class GeminiLiveSession:
                 if elapsed >= SILENCE_TIMEOUT and self.session:
                     mode = await self.send_turn_complete()
                     logger.info(
-                        "[WATCHDOG] Silence %.1fs detected — nudged model (mode=%s)",
+                        "[WATCHDOG] Silence %.1fs detected â€” nudged model (mode=%s)",
                         elapsed, mode,
                     )
         except asyncio.CancelledError:
@@ -258,16 +258,16 @@ class GeminiLiveSession:
                                     "data": part.text,
                                 })
                         if parts_summary:
-                            logger.info("[RECEIVE] msg #%d: model_turn — parts=[%s]", msg_count, ", ".join(parts_summary))
+                            logger.info("[RECEIVE] msg #%d: model_turn â€” parts=[%s]", msg_count, ", ".join(parts_summary))
 
-                    # Output transcription (AI speech → text)
+                    # Output transcription (AI speech â†’ text)
                     if getattr(server_content, "output_transcription", None):
                         t = server_content.output_transcription
                         if getattr(t, "text", None):
                             self._summary_text += t.text
                             await self._audio_out_queue.put({"type": "text", "data": t.text})
 
-                    # Input transcription (user speech → text)
+                    # Input transcription (user speech â†’ text)
                     if getattr(server_content, "input_transcription", None):
                         t = server_content.input_transcription
                         if getattr(t, "text", None):
@@ -275,23 +275,23 @@ class GeminiLiveSession:
 
                     if server_content.turn_complete:
                         turn_count += 1
-                        logger.info("[RECEIVE] msg #%d: TURN COMPLETE (turn #%d) — looping for next turn", msg_count, turn_count)
+                        logger.info("[RECEIVE] msg #%d: TURN COMPLETE (turn #%d) â€” looping for next turn", msg_count, turn_count)
                         self._model_speaking = False
                         self._audio_started = False
                         await self._audio_out_queue.put({"type": "turn_complete"})
-                        # Break inner loop — outer while will call session.receive() again
+                        # Break inner loop â€” outer while will call session.receive() again
                         break
 
                 if not self._is_active:
                     break
 
-            logger.info("[RECEIVE] Receive loop exited — turns=%d msgs=%d", turn_count, msg_count)
+            logger.info("[RECEIVE] Receive loop exited â€” turns=%d msgs=%d", turn_count, msg_count)
 
         except Exception as e:
             logger.error(f"[RECEIVE] Receive loop error after {msg_count} messages: {e}", exc_info=True)
             await self._audio_out_queue.put({"type": "error", "data": str(e)})
         finally:
-            logger.info(f"[RECEIVE] Receive loop exiting — total messages processed: {msg_count}")
+            logger.info(f"[RECEIVE] Receive loop exiting â€” total messages processed: {msg_count}")
             self._is_active = False
 
     async def get_next_output(self):
@@ -321,7 +321,7 @@ class GeminiLiveSession:
         if self.session and self._is_active:
             try:
                 if self._is_native_audio:
-                    # For native audio, just signal the end — no need to wait
+                    # For native audio, just signal the end â€” no need to wait
                     # for a response. The accumulated transcription is the summary.
                     await self.session.send_realtime_input(
                         text="The interview has now ended. Thank the candidate and say goodbye."
@@ -385,3 +385,4 @@ class GeminiLiveSession:
             self._ctx = None
             self.session = None
         logger.info(f"Gemini Live session {self.session_id} closed")
+

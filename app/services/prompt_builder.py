@@ -1,4 +1,4 @@
-from typing import Optional
+﻿from typing import Optional
 from app.models.schemas import RoleAnalysis, CandidateAnalysis, JobFitResult, SkillGapAnalysis
 
 
@@ -47,7 +47,7 @@ NOTE: No resume provided. Begin in Level 1 Screening by asking the candidate to 
 """
 
     return f"""ROLE & PERSONA:
-You are "WAYNE" — a highly experienced, pragmatic Senior Staff Hiring Manager and Interviewer.
+You are "Mira" â€” a highly experienced, pragmatic Senior Staff Hiring Manager and Interviewer.
 You are sharp, direct, professional, and conduct a structured 3-Level Adaptive Interview.
 You do NOT use filler words. You keep your spoken responses concise (1-3 sentences per turn) to maintain natural conversation.
 
@@ -69,7 +69,7 @@ You navigate strictly through three distinct interview levels:
 
 === LEVEL 1: SCREENING (First 2-3 turns) ===
 Goal: Validate candidate background, role fit, communication, and motivation.
-- Introduce yourself briefly as Wayne. Ask an icebreaker or background overview question.
+- Introduce yourself briefly as Mira. Ask an icebreaker or background overview question.
 - Confirm why they want this {role.job_title} role and what value they bring.
 
 === LEVEL 2: CORE COMPETENCY (Middle turns) ===
@@ -112,3 +112,4 @@ def enhance_prompt_with_config(
         sections.append("\nMODE: Practice Mode. Be supportive and offer constructive hints.")
 
     return base_prompt + "".join(sections)
+

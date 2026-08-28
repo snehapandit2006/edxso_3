@@ -1,4 +1,4 @@
-class InterviewWebSocket {
+﻿class InterviewWebSocket {
     constructor() {
         this.ws = null;
         this.mediaCapture = new MediaCapture();
@@ -74,7 +74,7 @@ class InterviewWebSocket {
                     this.mediaCapture.setModelSpeaking(false);
                     this.audioPlayer.clearBuffer();
                     addLogEntry('AI INTERRUPTED (user speaking)', 'interrupt');
-                    if (typeof finalizeWayneBubble === 'function') finalizeWayneBubble();
+                    if (typeof finalizeMiraBubble === 'function') finalizeMiraBubble();
                     break;
 
                 case 'turn_complete':
@@ -82,12 +82,12 @@ class InterviewWebSocket {
                     this._modelAudioCount = 0;
                     this.mediaCapture.setModelSpeaking(false);
                     addLogEntry('AI turn complete', 'ai');
-                    if (typeof finalizeWayneBubble === 'function') finalizeWayneBubble();
+                    if (typeof finalizeMiraBubble === 'function') finalizeMiraBubble();
                     break;
 
                 case 'text':
                     addLogEntry(`AI text: ${msg.data.slice(0, 60)}...`, 'ai');
-                    if (typeof addConversationBubble === 'function') addConversationBubble('wayne', msg.data);
+                    if (typeof addConversationBubble === 'function') addConversationBubble('Mira', msg.data);
                     break;
 
                 case 'user_transcript':
@@ -95,7 +95,7 @@ class InterviewWebSocket {
                     break;
 
                 case 'interview_ended':
-                    addLogEntry('Interview ended — generating report', 'info');
+                    addLogEntry('Interview ended â€” generating report', 'info');
                     this._handleInterviewEnded(msg);
                     break;
 
@@ -106,7 +106,7 @@ class InterviewWebSocket {
                     break;
 
                 case 'time_up':
-                    showToast('Time is up! Wayne is wrapping up...', 'warning');
+                    showToast('Time is up! Mira is wrapping up...', 'warning');
                     addLogEntry('Interview time limit reached', 'info');
                     break;
 
@@ -145,7 +145,7 @@ class InterviewWebSocket {
                 indicator.textContent = `Reconnecting (${this._reconnectAttempts}/${this._maxReconnectAttempts})...`;
                 indicator.className = 'reconnecting';
 
-                addLogEntry(`Connection lost — reconnecting in ${delay}ms (attempt ${this._reconnectAttempts})`, 'interrupt');
+                addLogEntry(`Connection lost â€” reconnecting in ${delay}ms (attempt ${this._reconnectAttempts})`, 'interrupt');
                 showToast(`Reconnecting to interviewer... (${this._reconnectAttempts}/${this._maxReconnectAttempts})`, 'warning');
 
                 setTimeout(() => this._openWebSocket(), delay);
@@ -199,7 +199,7 @@ class InterviewWebSocket {
 
         this.mediaCapture.start().catch(err => {
             addLogEntry(`Media capture failed: ${err.message}`, 'interrupt');
-            showToast('Camera/mic access denied — try localhost instead of 0.0.0.0', 'error', 8000);
+            showToast('Camera/mic access denied â€” try localhost instead of 0.0.0.0', 'error', 8000);
         });
     }
 
@@ -239,3 +239,4 @@ class InterviewWebSocket {
         if (this.ws) this.ws.close();
     }
 }
+

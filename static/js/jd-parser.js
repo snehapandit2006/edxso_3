@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Sanitize pasted content: strip backgrounds, inline styles, and collapse empty lines.
  */
 document.addEventListener('DOMContentLoaded', () => {
@@ -134,9 +134,9 @@ function handleFileUpload(inputEl, textareaId) {
         return;
     }
 
-    // For PDF — send to backend for extraction
+    // For PDF â€” send to backend for extraction
     if (file.name.endsWith('.pdf')) {
-        showToast('PDF detected — extracting text...', 'info', 3000);
+        showToast('PDF detected â€” extracting text...', 'info', 3000);
         const reader = new FileReader();
         reader.onload = async (e) => {
             try {
@@ -157,24 +157,24 @@ function handleFileUpload(inputEl, textareaId) {
                     showToast(`Extracted text from ${file.name}`, 'success');
                 } else {
                     setRichValue(target, e.target.result);
-                    showToast('PDF text extraction limited — paste text for best results', 'warning');
+                    showToast('PDF text extraction limited â€” paste text for best results', 'warning');
                 }
             } catch {
                 setRichValue(target, '');
-                showToast('Could not extract PDF text — please paste the content manually', 'warning');
+                showToast('Could not extract PDF text â€” please paste the content manually', 'warning');
             }
         };
         reader.readAsText(file);
         return;
     }
 
-    // For .doc/.docx — attempt text extraction
+    // For .doc/.docx â€” attempt text extraction
     const reader = new FileReader();
     reader.onload = (e) => {
         const text = e.target.result;
         const cleaned = text.replace(/[^\x20-\x7E\n\r\t]/g, ' ').replace(/\s{3,}/g, '\n');
         setRichValue(target, cleaned);
-        showToast(`Loaded ${file.name} — review the extracted text`, 'info');
+        showToast(`Loaded ${file.name} â€” review the extracted text`, 'info');
     };
     reader.readAsText(file);
 }
@@ -313,7 +313,7 @@ async function parseJD() {
 
         showToast(
             data.resume
-                ? 'JD + Resume analyzed — review your skill gaps'
+                ? 'JD + Resume analyzed â€” review your skill gaps'
                 : 'Job description analyzed successfully',
             'success'
         );
@@ -378,7 +378,7 @@ function renderStep2(data) {
         const resumeContainer = document.getElementById('resume-content');
         if (resumeContainer) {
             resumeContainer.innerHTML = `
-                <p><strong>${escapeHtml(r.candidate_name)}</strong>${r.current_role ? ' — ' + escapeHtml(r.current_role) : ''}</p>
+                <p><strong>${escapeHtml(r.candidate_name)}</strong>${r.current_role ? ' â€” ' + escapeHtml(r.current_role) : ''}</p>
                 <p>${escapeHtml(r.years_of_experience)} experience</p>
                 <div class="skill-tags" style="margin: 0.5rem 0;">
                     ${uniqueSkills.map(s => `<span class="skill-tag skill-tag-check">${escapeHtml(s)}</span>`).join('')}
@@ -438,7 +438,7 @@ function renderGapAnalysis(skillGap) {
             <strong>Focus Areas</strong>
             <ul>${focus.map(f => '<li>' + escapeHtml(f) + '</li>').join('')}</ul>
         </div>` : ''}
-        <p class="gap-note">Wayne will drill into matched skills and probe gaps during the interview.</p>
+        <p class="gap-note">Mira will drill into matched skills and probe gaps during the interview.</p>
     `;
     const gapEl = document.getElementById('gap-analysis');
     if (gapEl) gapEl.classList.remove('hidden');
@@ -493,3 +493,4 @@ function renderStep3(data) {
         }
     }
 }
+
