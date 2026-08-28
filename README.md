@@ -1,144 +1,154 @@
-﻿# InterAI â€” AI-Powered Mock Interview Platform
+# Intervia — AI-Powered Adaptive Interview Accelerator
 
-InterAI is a real-time AI mock interview agent powered by **Google's Gemini Live API**. It conducts natural, voice-and-video interviews tailored to a candidate's job description and resume, evaluates technical and soft skills in real-time, and generates structured performance reports.
-
-**Category:** Live Agents
+**Intervia** is a real-time AI mock interview platform powered by **Google's Gemini Live API**. It conducts natural, voice-and-video-enabled interviews tailored to a candidate's job description and resume, adapts dynamically across three interview levels, and generates a structured performance report with actionable readiness feedback.
 
 ## The Problem
 
-Preparing for interviews is stressful and inefficient. Candidates lack access to realistic, personalized mock interviews that adapt in real-time. Traditional prep tools are static â€” they can't see you, hear your tone, or respond to your body language.
+Preparing for technical interviews is stressful and inefficient. Candidates lack access to realistic, adaptive mock interviews that respond to their actual skill level and resume. Traditional prep tools are static — they can't evaluate your depth, challenge your inconsistencies, or tell you exactly where you need to improve.
 
 ## The Solution
 
-InterAI creates a live AI interviewer ("Mira") that:
-- **Sees** your video feed and analyzes body language and confidence in real-time
+Intervia creates a live AI interviewer, **Mira**, that:
+- **Analyzes** your Job Description and Resume to build a tailored interview plan
+- **Conducts** a 3-level adaptive interview (Screening → Competency → Deep Dive)
 - **Hears** your spoken answers with natural turn-taking and barge-in support
-- **Speaks** back with a natural voice, asking follow-up questions adapted to your responses
-- **Evaluates** you against the actual job description and your resume
-- **Generates** a structured scorecard report with actionable feedback
+- **Speaks** back with a natural voice, dynamically adjusting question difficulty in real-time
+- **Evaluates** every answer across 7 rubric dimensions (correctness, depth, reasoning, communication, confidence, evidence, relevance)
+- **Generates** a comprehensive scorecard with a Readiness Assessment, Competency Scores, and Preparation Gaps
+
+---
+
+## 3-Level Adaptive Interview Engine
+
+| Level | Name | Focus |
+|-------|------|-------|
+| Level 1 | Screening | Motivation, background overview, culture fit |
+| Level 2 | Competency | Technical depth, STAR scenarios, domain knowledge |
+| Level 3 | Deep Dive | Resume claim verification, system design, live counter-questioning |
+
+The engine dynamically transitions between levels and scales question difficulty (`easy → medium → hard → expert`) based on real-time turn-level performance.
+
+---
 
 ## Architecture
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                        Browser (SPA)                            â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
-â”‚  â”‚ Media    â”‚  â”‚ WebSocketâ”‚  â”‚ Voice     â”‚  â”‚ Audio        â”‚  â”‚
-â”‚  â”‚ Capture  â”‚  â”‚ Client   â”‚  â”‚ Activity  â”‚  â”‚ Player       â”‚  â”‚
-â”‚  â”‚ (A/V)    â”‚  â”‚          â”‚  â”‚ Detection â”‚  â”‚ (PCM)        â”‚  â”‚
-â”‚  â””â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
-â”‚       â”‚              â”‚                                          â”‚
-â”‚       â”‚   Audio/Videoâ”‚frames + JSON control messages            â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-        â”‚              â”‚
-        â”‚   WebSocket  â”‚  REST API
-        â”‚   (wss://)   â”‚  (https://)
-        â–¼              â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚                  FastAPI Backend (Cloud Run)                     â”‚
-â”‚                                                                 â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
-â”‚  â”‚ Routers                                                   â”‚  â”‚
-â”‚  â”‚  /api/parse-jd â”€â”€ JD + Resume parsing (parallel)         â”‚  â”‚
-â”‚  â”‚  /ws/interview â”€â”€ Live interview WebSocket                â”‚  â”‚
-â”‚  â”‚  /api/report â”€â”€â”€â”€ Report generation                       â”‚  â”‚
-â”‚  â”‚  /api/profile â”€â”€â”€ Candidate profiles                      â”‚  â”‚
-â”‚  â”‚  /api/history â”€â”€â”€ Interview history                       â”‚  â”‚
-â”‚  â”‚  /api/analytics â”€ Performance analytics                   â”‚  â”‚
-â”‚  â”‚  /api/questions â”€ Question preview                        â”‚  â”‚
-â”‚  â”‚  /api/share â”€â”€â”€â”€â”€ Report sharing                          â”‚  â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
-â”‚                                                                 â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
-â”‚  â”‚ Services                                                  â”‚  â”‚
-â”‚  â”‚                                                           â”‚  â”‚
-â”‚  â”‚  GeminiLiveSession â”€â”€â”€ Real-time audio/video streaming    â”‚  â”‚
-â”‚  â”‚    â”œâ”€â”€ Bidirectional WebSocket to Gemini Live API         â”‚  â”‚
-â”‚  â”‚    â”œâ”€â”€ Silence watchdog (auto turn-complete)              â”‚  â”‚
-â”‚  â”‚    â”œâ”€â”€ Input/output audio transcription                   â”‚  â”‚
-â”‚  â”‚    â””â”€â”€ Summary accumulation for report                    â”‚  â”‚
-â”‚  â”‚                                                           â”‚  â”‚
-â”‚  â”‚  JD Service â”€â”€â”€â”€â”€â”€â”€â”€ Structured job description parsing   â”‚  â”‚
-â”‚  â”‚  Resume Service â”€â”€â”€â”€ Resume extraction & analysis         â”‚  â”‚
-â”‚  â”‚  Prompt Builder â”€â”€â”€â”€ 3-state interviewer persona builder  â”‚  â”‚
-â”‚  â”‚  Report Service â”€â”€â”€â”€ Gemini Chat â†’ scored report â†’ GCS   â”‚  â”‚
-â”‚  â”‚  Confidence Service â”€ Real-time confidence analysis       â”‚  â”‚
-â”‚  â”‚  Skill Gap Service â”€â”€ Skill gap identification            â”‚  â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
-â”‚                                                                 â”‚
-â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â” â”‚
-â”‚  â”‚ SQLite DB   â”‚  â”‚ Local /reports/  â”‚  â”‚ LangChain +        â”‚ â”‚
-â”‚  â”‚ (profiles,  â”‚  â”‚ (fallback)       â”‚  â”‚ langchain-google-  â”‚ â”‚
-â”‚  â”‚  history)   â”‚  â”‚                  â”‚  â”‚ genai              â”‚ â”‚
-â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜ â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-                             â”‚
-              â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-              â”‚              â”‚                  â”‚
-              â–¼              â–¼                  â–¼
-   â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-   â”‚ Gemini Live  â”‚  â”‚ Gemini Chat â”‚  â”‚ Google Cloud      â”‚
-   â”‚ API          â”‚  â”‚ API         â”‚  â”‚ Storage (GCS)     â”‚
-   â”‚              â”‚  â”‚             â”‚  â”‚                   â”‚
-   â”‚ Model:       â”‚  â”‚ Model:      â”‚  â”‚ Bucket:           â”‚
-   â”‚ gemini-2.5-  â”‚  â”‚ gemini-3-   â”‚  â”‚ interai-reports   â”‚
-   â”‚ flash-native â”‚  â”‚ flash-      â”‚  â”‚                   â”‚
-   â”‚ -audio-      â”‚  â”‚ preview     â”‚  â”‚ Stores interview  â”‚
-   â”‚ preview      â”‚  â”‚             â”‚  â”‚ reports as JSON   â”‚
-   â”‚              â”‚  â”‚ Structured  â”‚  â”‚                   â”‚
-   â”‚ Real-time    â”‚  â”‚ report      â”‚  â”‚                   â”‚
-   â”‚ audio/video  â”‚  â”‚ generation  â”‚  â”‚                   â”‚
-   â”‚ streaming    â”‚  â”‚             â”‚  â”‚                   â”‚
-   â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────────────────────────────────────────────────────┐
+│                        Browser (SPA)                             │
+│  ┌──────────┐  ┌──────────┐  ┌───────────┐  ┌──────────────┐   │
+│  │ JD/Resume│  │WebSocket │  │ Voice     │  │ Audio        │   │
+│  │ Wizard   │  │ Client   │  │ Activity  │  │ Player       │   │
+│  │ (Step UI)│  │          │  │ Detection │  │ (PCM)        │   │
+│  └────┬─────┘  └────┬─────┘  └───────────┘  └──────────────┘   │
+│       │              │                                            │
+│       │   Audio/Video frames + JSON control messages             │
+└───────┼──────────────┼───────────────────────────────────────────┘
+        │              │
+        │   WebSocket  │  REST API
+        │   (wss://)   │  (https://)
+        ▼              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                  FastAPI Backend                                  │
+│                                                                  │
+│  ┌────────────────────────────────────────────────────────┐     │
+│  │ Routers                                                │     │
+│  │  /api/analyze   ── JD + Resume parsing & Job Fit      │     │
+│  │  /ws/interview  ── Live interview WebSocket            │     │
+│  │  /api/report    ── Comprehensive report generation     │     │
+│  │  /api/history   ── Longitudinal history & comparison   │     │
+│  │  /api/profile   ── Candidate profile management        │     │
+│  │  /api/analytics ── Performance analytics               │     │
+│  │  /api/questions ── Question preview                    │     │
+│  │  /api/share     ── Report sharing                      │     │
+│  └────────────────────────────────────────────────────────┘     │
+│                                                                  │
+│  ┌────────────────────────────────────────────────────────┐     │
+│  │ Services                                               │     │
+│  │  GeminiLiveSession ── Real-time audio/video streaming  │     │
+│  │  JD Service        ── Structured job description parse │     │
+│  │  Resume Service    ── Resume extraction & analysis     │     │
+│  │  Job Fit Engine    ── Multi-dimension fit scoring      │     │
+│  │  Interview Planner ── 3-level plan generator           │     │
+│  │  Adaptive Engine   ── State machine & turn evaluator   │     │
+│  │  Prompt Builder    ── Mira persona system prompt       │     │
+│  │  Readiness Service ── 4-tier readiness classifier      │     │
+│  │  Report Service    ── Scorecard → local/GCS storage    │     │
+│  │  Longitudinal Svc  ── Multi-session progress tracking  │     │
+│  └────────────────────────────────────────────────────────┘     │
+│                                                                  │
+│  ┌─────────────┐  ┌─────────────────┐  ┌───────────────────┐   │
+│  │ SQLite DB   │  │ Local /reports/ │  │ LangChain +       │   │
+│  │ (interviews,│  │ (fallback)      │  │ langchain-google- │   │
+│  │  turns, etc)│  │                 │  │ genai             │   │
+│  └─────────────┘  └────────┬────────┘  └───────────────────┘   │
+└───────────────────────────┼──────────────────────────────────────┘
+                             │
+          ┌──────────────────┼──────────────────┐
+          │                  │                  │
+          ▼                  ▼                  ▼
+┌──────────────┐   ┌──────────────┐   ┌─────────────────┐
+│ Gemini Live  │   │ Gemini Chat  │   │ Google Cloud    │
+│ API          │   │ API          │   │ Storage (GCS)   │
+│              │   │              │   │                 │
+│ Real-time    │   │ Structured   │   │ Stores reports  │
+│ audio/video  │   │ report &     │   │ as JSON         │
+│ streaming    │   │ analysis     │   │                 │
+└──────────────┘   └──────────────┘   └─────────────────┘
 ```
 
 ### Data Flow
 
-1. **Setup:** User uploads JD + resume â†’ `POST /api/parse-jd` â†’ parallel JD/resume extraction via Gemini â†’ system prompt built with "Mira" interviewer persona
-2. **Interview:** WebSocket `/ws/interview` â†’ `GeminiLiveSession` created â†’ bidirectional audio/video streaming between browser and Gemini Live API with real-time transcription
-3. **Report:** Interview ends â†’ `POST /api/report` â†’ Gemini Chat structures the accumulated summary into a scored report â†’ saved to GCS (or local fallback)
+1. **Intake:** User pastes JD + Resume → `POST /api/analyze` → parallel JD/resume extraction via Gemini → Job Fit Score + 3-Level Interview Plan generated
+2. **Interview:** WebSocket `/ws/interview` → `GeminiLiveSession` created → bidirectional audio/video streaming with real-time turn evaluation and adaptive state transitions
+3. **Report:** Interview ends → `POST /api/report` → Readiness Assessment, Competency Scorecard, Turn-Level Feedback, and Preparation Gaps generated → saved locally (or GCS)
+
+---
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
-| Backend | FastAPI (Python 3.12), Uvicorn, WebSockets |
-| AI/LLM | Google GenAI SDK (`google-genai`), Gemini Live API, Gemini Chat API |
-| Structured Output | LangChain + `langchain-google-genai` |
-| Frontend | Vanilla HTML/CSS/JS (single-page app) |
+| Backend | FastAPI (Python 3.12+), Uvicorn, WebSockets |
+| AI / LLM | Google GenAI SDK (`google-genai`), Gemini Live API, Gemini Chat API |
+| Structured Output | LangChain + `langchain-google-genai` with Pydantic schema enforcement |
+| Frontend | Vanilla HTML/CSS/JS (single-page step wizard) |
 | Database | SQLite with SQLAlchemy async ORM |
 | Storage | Google Cloud Storage (`google-cloud-storage`) with local fallback |
 | Config | Pydantic Settings + `.env` |
 
+---
+
 ## Google Cloud Services Used
 
-- **Gemini Live API** â€” Real-time bidirectional audio/video streaming for the interview
-- **Gemini Chat API** â€” Structured JD/resume parsing and report generation
-- **Google Cloud Storage** â€” Persistent storage for interview reports
-- **Google Cloud Run** â€” Container hosting for the backend
+- **Gemini Live API** — Real-time bidirectional audio/video streaming for the interview
+- **Gemini Chat API** — Structured JD/resume parsing, Job Fit scoring, and report generation
+- **Google Cloud Storage** — Persistent storage for interview reports (optional)
+
+---
 
 ## Prerequisites
 
 - Python 3.12+
-- A [Google Cloud account](https://cloud.google.com/free) with billing enabled
 - A **Gemini API key** (from [Google AI Studio](https://aistudio.google.com/apikey))
 - (Optional) A GCS bucket for report storage
-- (Optional) [Google Cloud CLI (`gcloud`)](https://cloud.google.com/sdk/docs/install) for Cloud Run deployment
+
+---
 
 ## Local Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/interai.git
-cd interai
+git clone https://github.com/snehapandit2006/edxso_3.git
+cd edxso_3
 ```
 
 ### 2. Create a virtual environment
 
 ```bash
-python3.12 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python -m venv venv
+venv\Scripts\activate   # Windows
+# source venv/bin/activate  # macOS/Linux
 ```
 
 ### 3. Install dependencies
@@ -160,160 +170,124 @@ GCS_BUCKET_NAME=interai-reports
 GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
 
 # Optional: Model overrides
-GEMINI_LIVE_MODEL=gemini-2.5-flash-native-audio-preview-12-2025
-GEMINI_CHAT_MODEL=gemini-3-flash-preview
+GEMINI_LIVE_MODEL=gemini-2.5-flash-native-audio-latest
+GEMINI_CHAT_MODEL=gemini-2.5-flash
 ```
+
+> **Note:** The app runs fully without a `GOOGLE_API_KEY` in demo/fallback mode — Mira will greet you and respond with text prompts so you can explore the full UI and report flow.
 
 ### 5. Run the development server
 
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8080
+uvicorn app.main:app --reload --port 8000
 ```
 
-Open [http://localhost:8080](http://localhost:8080) in your browser.
+Open [http://localhost:8000](http://localhost:8000) in your browser.
 
-## Docker
-
-### Build and run locally
+### 6. Run automated tests
 
 ```bash
-docker build -t interai .
-docker run -p 8080:8080 \
-  -e GOOGLE_API_KEY=your-gemini-api-key \
-  -e GCS_ENABLED=false \
-  interai
+pytest
 ```
 
-## Deploy to Google Cloud Run
-
-### Automated Deployment (Recommended)
-
-A single script handles everything â€” enables APIs, creates the GCS bucket, builds the container, and deploys to Cloud Run:
-
-```bash
-gcloud auth login
-./deploy.sh
-```
-
-You can customize the deployment via environment variables:
-
-```bash
-GCP_PROJECT_ID=my-project GCP_REGION=us-east1 ./deploy.sh
-```
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `GCP_PROJECT_ID` | `geminiliveagentchallenge` | Google Cloud project ID |
-| `GCP_REGION` | `us-central1` | Cloud Run region |
-| `CLOUD_RUN_SERVICE` | `interai` | Cloud Run service name |
-| `CLOUD_RUN_MEMORY` | `512Mi` | Memory allocation |
-| `CLOUD_RUN_TIMEOUT` | `300` | Request timeout (seconds) |
-| `GCS_BUCKET_NAME` | `interai-reports` | GCS bucket for reports |
-
-### Manual Deployment
-
-```bash
-gcloud auth login
-gcloud config set project YOUR_PROJECT_ID
-
-# Enable APIs
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com storage.googleapis.com
-
-# Build container
-gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/interai
-
-# Deploy
-gcloud run deploy interai \
-  --image gcr.io/YOUR_PROJECT_ID/interai \
-  --platform managed \
-  --region us-central1 \
-  --allow-unauthenticated \
-  --set-env-vars "GOOGLE_API_KEY=your-gemini-api-key,GCS_ENABLED=true,GCS_BUCKET_NAME=interai-reports" \
-  --memory 512Mi \
-  --timeout 300
-
-# (Optional) Create GCS bucket
-gsutil mb -l us-central1 gs://interai-reports
-```
+---
 
 ## Environment Variables Reference
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `GOOGLE_API_KEY` | Yes | â€” | Gemini API key |
+| `GOOGLE_API_KEY` | No* | — | Gemini API key (*app has fallback mode without it) |
 | `GCS_ENABLED` | No | `false` | Enable Google Cloud Storage for reports |
 | `GCS_BUCKET_NAME` | No | `interai-reports` | GCS bucket name |
-| `GOOGLE_APPLICATION_CREDENTIALS` | No | â€” | Path to GCS service account JSON |
-| `GEMINI_LIVE_MODEL` | No | `gemini-2.5-flash-native-audio-preview-12-2025` | Gemini Live API model |
-| `GEMINI_CHAT_MODEL` | No | `gemini-3-flash-preview` | Gemini Chat API model |
+| `GOOGLE_APPLICATION_CREDENTIALS` | No | — | Path to GCS service account JSON |
+| `GEMINI_LIVE_MODEL` | No | `gemini-2.5-flash-native-audio-latest` | Gemini Live API model |
+| `GEMINI_CHAT_MODEL` | No | `gemini-2.5-flash` | Gemini Chat API model |
 | `DATABASE_URL` | No | `sqlite+aiosqlite:///./interai.db` | Database connection string |
 | `RATE_LIMIT_PER_MINUTE` | No | `30` | API rate limit |
 | `DEFAULT_INTERVIEW_DURATION` | No | `30` | Interview duration in minutes |
+
+---
 
 ## API Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `POST` | `/api/parse-jd` | Parse job description + resume, build system prompt |
-| `POST` | `/api/report` | Generate structured interview report |
+| `POST` | `/api/analyze` | Parse JD + Resume, compute Job Fit, generate 3-Level Interview Plan |
+| `POST` | `/api/report` | Generate comprehensive interview report with readiness assessment |
 | `POST` | `/api/extract-text` | Extract text from uploaded files (PDF, TXT) |
-| `WS` | `/ws/interview` | Live interview WebSocket (audio/video/text) |
+| `WS` | `/ws/interview` | Live interview WebSocket (audio/video/text + adaptive state) |
 | `GET/POST` | `/api/profile` | Candidate profile management |
-| `GET` | `/api/history` | Interview history |
-| `GET` | `/api/analytics` | Performance analytics |
+| `GET` | `/api/history` | Longitudinal interview history & progress comparison |
+| `GET` | `/api/analytics` | Performance analytics dashboard |
 | `GET` | `/api/questions` | Question preview |
 | `POST` | `/api/share` | Generate shareable report links |
+
+---
 
 ## Project Structure
 
 ```
-interai/
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ main.py                 # FastAPI app, startup checks, static serving
-â”‚   â”œâ”€â”€ config.py               # Pydantic settings from .env
-â”‚   â”œâ”€â”€ database.py             # SQLAlchemy async setup
-â”‚   â”œâ”€â”€ models/
-â”‚   â”‚   â”œâ”€â”€ schemas.py          # Pydantic request/response models
-â”‚   â”‚   â””â”€â”€ db_models.py        # SQLAlchemy ORM models
-â”‚   â”œâ”€â”€ routers/
-â”‚   â”‚   â”œâ”€â”€ interview.py        # WebSocket interview handler
-â”‚   â”‚   â”œâ”€â”€ jd_parser.py        # JD + resume parsing
-â”‚   â”‚   â”œâ”€â”€ report.py           # Report generation
-â”‚   â”‚   â”œâ”€â”€ profile.py          # Candidate profiles
-â”‚   â”‚   â”œâ”€â”€ history.py          # Interview history
-â”‚   â”‚   â”œâ”€â”€ analytics.py        # Analytics dashboard
-â”‚   â”‚   â”œâ”€â”€ questions.py        # Question preview
-â”‚   â”‚   â””â”€â”€ share.py            # Report sharing
-â”‚   â””â”€â”€ services/
-â”‚       â”œâ”€â”€ gemini_live.py      # Gemini Live API session management
-â”‚       â”œâ”€â”€ llm.py              # Centralized LLM initialization
-â”‚       â”œâ”€â”€ jd_service.py       # Job description extraction
-â”‚       â”œâ”€â”€ resume_service.py   # Resume parsing
-â”‚       â”œâ”€â”€ prompt_builder.py   # Interviewer persona prompt builder
-â”‚       â”œâ”€â”€ report_service.py   # Report generation + GCS storage
-â”‚       â”œâ”€â”€ confidence_service.py # Real-time confidence analysis
-â”‚       â”œâ”€â”€ question_service.py # Question generation
-â”‚       â””â”€â”€ skill_gap_service.py # Skill gap identification
-â”œâ”€â”€ static/
-â”‚   â”œâ”€â”€ index.html              # Single-page app entry point
-â”‚   â”œâ”€â”€ css/
-â”‚   â””â”€â”€ js/                     # Modular frontend (21 JS files)
-â”œâ”€â”€ Dockerfile
-â”œâ”€â”€ requirements.txt
-â””â”€â”€ .env                        # Environment variables (not committed)
+intervia/
+├── app/
+│   ├── main.py                  # FastAPI app, startup, static serving
+│   ├── config.py                # Pydantic settings from .env
+│   ├── database.py              # SQLAlchemy async setup
+│   ├── models/
+│   │   ├── schemas.py           # Pydantic request/response models
+│   │   └── db_models.py         # SQLAlchemy ORM models
+│   ├── routers/
+│   │   ├── interview.py         # WebSocket interview handler
+│   │   ├── jd_parser.py         # JD + resume parsing
+│   │   ├── report.py            # Report generation
+│   │   ├── profile.py           # Candidate profiles
+│   │   ├── history.py           # Interview history
+│   │   ├── analytics.py         # Analytics dashboard
+│   │   ├── questions.py         # Question preview
+│   │   └── share.py             # Report sharing
+│   └── services/
+│       ├── gemini_live.py       # Gemini Live API session management
+│       ├── llm.py               # Centralized LLM initialization
+│       ├── jd_service.py        # Job description extraction
+│       ├── resume_service.py    # Resume parsing
+│       ├── job_fit_service.py   # Multi-dimension job fit scoring
+│       ├── interview_planner.py # 3-level interview plan generator
+│       ├── adaptive_engine.py   # State machine & turn evaluator
+│       ├── prompt_builder.py    # Mira persona system prompt builder
+│       ├── readiness_service.py # 4-tier readiness classifier & gap analysis
+│       ├── report_service.py    # Report generation + storage
+│       ├── longitudinal_service.py # Multi-session progress tracking
+│       ├── confidence_service.py   # Real-time confidence analysis
+│       ├── question_service.py     # Question generation
+│       └── skill_gap_service.py   # Skill gap identification
+├── static/
+│   ├── index.html               # Single-page app entry point
+│   ├── css/                     # Stylesheets
+│   └── js/                      # Modular frontend (21 JS files)
+├── tests/
+│   └── test_adaptive_engine.py  # Automated test suite (5 tests)
+├── docs/
+│   ├── ASSIGNMENT_IMPLEMENTATION_MATRIX.md
+│   ├── ARCHITECTURE_MIGRATION_PLAN.md
+│   └── IMPLEMENTATION_STATUS.md
+├── requirements.txt
+├── pytest.ini
+└── .env                         # Environment variables (not committed)
 ```
+
+---
 
 ## Third-Party Libraries
 
-- [FastAPI](https://fastapi.tiangolo.com/) â€” Web framework (MIT)
-- [Google GenAI SDK](https://pypi.org/project/google-genai/) â€” Gemini API client
-- [LangChain](https://python.langchain.com/) + [langchain-google-genai](https://pypi.org/project/langchain-google-genai/) â€” Structured LLM output
-- [google-cloud-storage](https://pypi.org/project/google-cloud-storage/) â€” GCS client
-- [SQLAlchemy](https://www.sqlalchemy.org/) â€” Async ORM
-- [PyPDF2](https://pypi.org/project/PyPDF2/) â€” PDF text extraction
-- [SlowAPI](https://pypi.org/project/slowapi/) â€” Rate limiting
+- [FastAPI](https://fastapi.tiangolo.com/) — Web framework (MIT)
+- [Google GenAI SDK](https://pypi.org/project/google-genai/) — Gemini API client
+- [LangChain](https://python.langchain.com/) + [langchain-google-genai](https://pypi.org/project/langchain-google-genai/) — Structured LLM output
+- [google-cloud-storage](https://pypi.org/project/google-cloud-storage/) — GCS client (optional)
+- [SQLAlchemy](https://www.sqlalchemy.org/) — Async ORM
+- [PyPDF2](https://pypi.org/project/PyPDF2/) — PDF text extraction
+- [SlowAPI](https://pypi.org/project/slowapi/) — Rate limiting
+
+---
 
 ## License
 
-This project was created for the [Gemini Live Agent Challenge](https://geminiliveagentchallenge.devpost.com/) hackathon.
-
+This project is built for the **AI Product Engineer Intern — Interview Accelerator Challenge (Assignment-3)**.
